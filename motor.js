@@ -89,7 +89,7 @@ joc.addEventListener('click', e => { if (e.target.closest('[data-f=mapa]')) mapa
 const esperaOk = meu => new Promise(res => { const m = setInterval(() => { if (torn !== meu) { clearInterval(m); res(null); } }, 200); $('#ok').onclick = () => { clearInterval(m); res(true); }; });
 
 /* ---------- Personatges de cada camí ---------- */
-const PINTA = { gel: v => D.gel(v), aventurera: v => D.aventurera(v), unicorn: () => D.unicorn(), fada: v => D.fada(v), fadeta: v => D.fada(v, true),
+const PINTA = { gel: v => D.gel(v), aventurera: v => D.aventurera(v), unicorn: () => D.unicorn(), fada: v => D.fada(v), fadeta: v => D.fada(v || '#7d4fb3', true),
   guineu: () => D.guineu(), conill: () => D.conill(), papallona: () => D.papallona(), cuca: () => D.cuca() };
 const VESTIT = { gel: 1, aventurera: 1, fada: 1, fadeta: 1 };
 const pers = (k, v) => PINTA[CAMI.pers[k].tipus]((v || (E && E.vestits) || {})[k]);
