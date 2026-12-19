@@ -15,18 +15,32 @@ window.pas=async(be=1)=>{
  if(q('#fet')){const c=q('canvas'),b=c.getBoundingClientRect();traca(c,b);await W(50);q('#fet').click();return 'dibuix'}
  if(q('[data-r]')){const r=Math.random()<be?'be':'cost';q(`[data-r=${r}]`).click();return r}
  if(q('[data-ok]')){if(Math.random()>be)qa('[data-ok=""]')[0].click();q('[data-ok="1"]').click();await W(1000);return 'tria'}
- if(q('[data-s]')){const e=q('.imatge.sol').dataset.img,C=f.contentWindow.CONTINGUT,it=Object.values(C.ITEMS).filter(i=>i.img===e&&i.sil.every(s=>qa('[data-s]').some(b=>b.textContent===s)))[0];for(const s of it.sil)qa('[data-s]').find(b=>b.textContent===s&&!b.classList.contains('usada')).click();await W(1800);return 'sil'}
+ if(q('[data-s]')){const e=q('.imatge.sol').dataset.img,C=f.contentWindow.CONTINGUT,it=Object.values(C.ITEMS).filter(i=>i.img===e&&i.sil&&i.sil.every(s=>qa('[data-s]').some(b=>b.textContent===s)))[0];for(const s of it.sil)qa('[data-s]').find(b=>b.textContent===s&&!b.classList.contains('usada')).click();await W(1800);return 'sil'}
  if(q('#cof')){q('#cof').click();await W(1100);return 'cofre'}
  if(q('#pin'))return 'premi';
+ if(q('.escena #ok')){q('#ok').click();return 'escena'}
+ if(q('.pausa #ok')){q('#ok').click();return 'pausa'}
  if(q('#ok')){q('#ok').click();return 'festa'}
+ if(q('#comenca')){q('#comenca').click();return 'inici'}
+ if(q('#juga')){q('#juga').click();return 'mapa'}
+ if(q('[data-perfil]')){q('[data-perfil]').click();return 'perfils'}
  return h};
 window.juga=async(n,be,para)=>{const r=[];for(let i=0;i<n;i++){const x=await pas(be);r.push(x);await W(260);if(para&&para())break;if(x==='premi')break}return r.join(',')};
 
 const LS=()=>f.contentWindow.localStorage;
-window.obre=async(canvis,v=1)=>{const b=f.contentWindow.PROGRES.nou();b.era=1;const cur=JSON.parse(localStorage.getItem('aurores-estat')||'null');const e={...b,...(cur&&cur.v===1?cur:{}),sessio:null,cofre:'',...canvis};f.srcdoc='<p>';await W0(150);
- // L'estat es posa dins la mateixa pàgina, abans del joc: així el joc que es tanca no el pot trepitjar
- const ini=(VELL?'window.PointerEvent=undefined;window.ResizeObserver=undefined;':'')+'localStorage.setItem("aurores-estat",'+JSON.stringify(JSON.stringify(e)).replace(/</g,'\\u003c')+');';
+// Obre el joc amb el que es vulgui a localStorage (objecte clau → valor), injectat abans que arrenqui
+window.obreLS=async(ls,v=1)=>{f.srcdoc='<p>';await W0(150);
+ const ini=(VELL?'window.PointerEvent=undefined;window.ResizeObserver=undefined;':'')+'localStorage.clear();'+Object.keys(ls).map(k=>'localStorage.setItem('+JSON.stringify(k)+','+JSON.stringify(JSON.stringify(ls[k])).replace(/</g,'\\u003c')+');').join('');
  f.srcdoc=(await HTML).replace('<head>','<head><base href="'+new URL('../',location)+'"><script>'+ini+'<\/script>');await new Promise(r=>f.onload=r);const w=f.contentWindow;w.addEventListener('error',x=>errors.push(x.message));w.addEventListener('unhandledrejection',x=>errors.push('rej '+(x.reason&&x.reason.stack||x.reason)));V=v;if(v>1){const o=w.setTimeout.bind(w);w.setTimeout=(g,ms,...a)=>o(g,(ms||0)/v,...a)}await W0(150)};
-window.estat=()=>JSON.parse(LS().getItem('aurores-estat'));
-window.totes=async(w,h)=>{f.width=w;f.height=h;const out=[];for(let z=0;z<7;z++){await obre({zona:z,oberta:z,nivell:true,activitats:5,fetes:z,premis:[],zones:{},noms:{a:'Nívia',b:'Gebra',u:'Espurna'}},12);let o=surt();if(o.length)log.push('MAPA '+z+' '+o);q('#juga').click();await W0(40);let r=[],n=0;while(n++<90){const x=await pas(.8);r.push(x);await W0(45);if(x==='premi')break}out.push(z+':'+r.length+(r.at(-1)==='premi'?' ok':' NO ACABA '+r.slice(-3)))}V=1;return JSON.stringify({w,out,errors,log})};
+// Un perfil d'un camí, amb l'estat canviat
+window.obre=async(cami,canvis,v=1)=>{const b=f.contentWindow.PROGRES.nou(cami);b.era=1;const e={...b,noms:{a:'A',b:'B',u:'U'},...canvis};await obreLS({'aurores-perfils':{llista:[{id:'pt',nom:'Prova',cami}]},'aurores-pt-estat':e},v)};
+window.estat=()=>JSON.parse(LS().getItem('aurores-pt-estat'));
+// Juga capítols sencers de cada camí (el primer, un del mig i l'últim)
+window.totes=async(w,h)=>{f.width=w;f.height=h;const out=[];
+ for(const cami of ['regne','sil','voc']){const N=f.contentWindow.CONTINGUT.CAMINS[cami].caps.length;
+  for(const k of [0,Math.floor(N/2),N-1]){await obre(cami,{cap:k,obert:k},12);if(!q('[data-perfil]')){out.push(cami+k+' SENSE PERFILS');continue}q('[data-perfil]').click();await W0(60);
+   let o=surt();if(o.length)log.push('MAPA '+cami+k+' '+o);const tancats=qa('.lloc.boira').length;
+   let r=[],n=0;while(n++<260){const x=await pas(.8);r.push(x);await W0(40);if(x==='premi')break}
+   const e=estat();out.push(cami+(k+1)+':'+r.length+(r[r.length-1]==='premi'?' ok':' NO ACABA '+r.slice(-4))+' tancats '+tancats+' obert '+e.obert+' premis '+e.premis.length+' lect '+Object.keys(e.items).length)}}
+ V=1;return JSON.stringify({w,out,errors,log})};
 </script>

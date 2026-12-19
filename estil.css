@@ -31,14 +31,14 @@ svg{display:block}
 .marca svg{width:26px;fill:var(--groc)}
 .cami{position:relative;margin:8px 3vw}
 .cami>svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;overflow:visible}
-.lloc{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:4px;width:128px}
-.lloc i{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;background:#fff;border:5px solid var(--mar);font:800 26px/1 inherit;font-style:normal;color:var(--nit);position:relative}
-.lloc b{font-size:15px;line-height:1.15;background:rgba(13,74,94,.88);color:#fff;border-radius:12px;padding:4px 10px;text-align:center}
+.lloc{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;display:block}
+.lloc i{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:#fff;border:5px solid var(--mar);font:800 24px/1 inherit;font-style:normal;color:var(--nit);position:relative}
+.lloc.fet i{background:#fff6d6;border-color:var(--groc)}.lloc.fet i svg{width:32px;fill:#e8a317}
 .lloc.ara i{background:var(--groc);border-color:#fff;box-shadow:0 0 0 6px rgba(255,207,74,.5);animation:bat 2s infinite ease-in-out}
 .lloc.boira i{background:var(--gel);color:#6f9aa1;border-color:#bfdde0}
-.lloc.boira i svg{position:absolute;width:108px;left:-26px;top:4px}
-.lloc.boira b{background:rgba(255,255,255,.8);color:#2c5b66}
-.lloc .cast{width:96px;margin-bottom:-14px}
+.lloc.boira i svg{position:absolute;width:96px;left:-22px;top:8px}
+.rotul{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.92);border-radius:18px;padding:4px 18px;text-align:center}
+.rotul b{font-size:15px;color:var(--mar)}.rotul span{font-size:max(22px,min(2.800vw,30px));line-height:1.45}
 @keyframes bat{50%{transform:scale(1.08)}}
 .peu{display:flex;align-items:flex-end;justify-content:center;gap:max(8px,min(2vw,28px));padding:0 16px 18px}
 .peu .pers{flex:0 1 150px}.peu .uni{flex:0 1 190px}
@@ -125,6 +125,41 @@ input,select{font:inherit;font-size:20px;width:100%;min-height:48px;border-radiu
 .tria input{text-align:center}
 .mostres{display:flex;gap:8px}.mostres button{width:34px;height:44px;border-radius:12px;border:3px solid #fff;box-shadow:0 0 0 2px #9cc9ce}.mostres button[aria-pressed=true]{box-shadow:0 0 0 4px var(--nit)}
 
+/* Perfils */
+.perfils{height:100%;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:66px 18px 24px}
+.perfils h1{color:#fff;text-shadow:0 2px 8px #0d4a5e}
+.llista-perfils{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.perfil{display:flex;flex-direction:column;align-items:center;gap:6px}
+.tria-perfil{background:var(--neu);border-radius:30px;padding:14px 18px;width:220px;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 8px 0 rgba(13,74,94,.3)}
+.tria-perfil .cara svg,.camins .cara svg{height:max(110px,min(20vh,170px));width:auto}
+.tria-perfil .nom{font-size:36px;line-height:1.5}
+.tria-perfil .mon{font-size:14px;color:#3d5f69;line-height:1.3;text-align:center}
+.edita{color:#fff;font-size:16px;text-decoration:underline;padding:4px 12px;min-height:40px}
+.fitxa-perfil{background:var(--neu);border-radius:28px;padding:18px;display:grid;gap:12px;width:min(760px,100%)}
+.fitxa-perfil label{display:grid;gap:4px;font-weight:700}
+.camins{display:flex;flex-wrap:wrap;gap:10px}
+.camins button{flex:1 1 190px;background:#fff;border:4px solid #cfe3e6;border-radius:20px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:15px}
+.camins button[aria-pressed=true]{border-color:var(--gerd);background:#fff1f5}
+.camins .cara svg{height:100px}
+
+/* Escena i pauses */
+.escenari{display:flex;justify-content:center;align-items:flex-end;gap:max(8px,min(3vw,40px));min-height:0}
+.escenari .qui{width:max(110px,min(22vw,220px));opacity:.6;transition:transform .3s,opacity .3s}
+.escenari .qui.parla{opacity:1;transform:translateY(-12px) scale(1.06)}
+.escenari svg,.parla svg{width:100%;height:max(130px,min(34vh,300px))}
+.baf{display:flex;flex-direction:column;align-items:center;gap:14px}
+.bafarada{background:#fff;border-radius:28px;padding:10px 28px 14px;max-width:min(900px,100%);font-size:max(24px,min(3.600vw,40px));text-align:center;box-shadow:0 8px 0 rgba(13,74,94,.3)}
+.bafarada b{display:block;font-size:16px;color:var(--mar)}
+.ruta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.ruta span{width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:28px}
+.ruta span.fet{background:var(--groc)}.ruta span.ara{background:#fff;box-shadow:0 0 0 5px var(--groc)}
+.parla{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}
+.parla .qui{width:max(110px,min(20vw,190px))}.parla svg{height:max(110px,min(26vh,230px))}
+.pausa p{color:#fff}
+.petit-pers{width:max(110px,min(200px,24vh))}
+.opcio.punts{color:var(--gerd);letter-spacing:.12em;font-size:max(30px,min(4.500vw,50px))}
+.model{display:flex;align-items:center;gap:16px;background:#fff;border-radius:22px;padding:4px 22px}.model .emoji{font-size:54px;line-height:1.2}.model .emoji svg{width:60px;height:60px}.model .llegir{font-size:38px}
+
 /* Col·lecció i mode adult */
 .llista{overflow:auto;-webkit-overflow-scrolling:touch}
 .album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
@@ -146,7 +181,8 @@ input,select{font:inherit;font-size:20px;width:100%;min-height:48px;border-radiu
 .sec{font-size:15px;color:#3d5f69}
 
 @media(max-width:620px){
- .act{padding:10px 10px 12px;gap:8px}.lloc{width:104px}.lloc i{width:52px;height:52px;font-size:21px}.lloc b{font-size:13px;padding:3px 7px}.lloc .cast{width:74px}.lloc.boira i svg{width:86px;left:-22px;top:2px}
+ .act{padding:10px 10px 12px;gap:8px}.lloc{width:50px;height:50px;margin:-25px 0 0 -25px}.lloc i{font-size:19px;border-width:4px}.lloc.boira i svg{width:76px;left:-18px;top:6px}.lloc.fet i svg{width:24px}
+ .escenari .qui{width:28%}.escenari svg{height:120px}.camins button{flex-basis:100%}
  .peu{flex-wrap:wrap;padding-bottom:12px}.peu .accio{order:-1;flex-basis:100%}.peu .pers,.peu .uni{flex:0 1 28%}.pers svg,.uni svg{height:84px}.pers,.uni{font-size:15px}
  .nota{width:100%}.nota button{flex:1;padding:6px 8px;font-size:15px;justify-content:center}
  .pintor{grid-template-columns:1fr;grid-template-rows:auto 1fr}.eines{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}.eines button{width:38px;height:38px}.eines .eina{width:auto;padding:0 12px;min-height:38px}
@@ -155,6 +191,8 @@ input,select{font:inherit;font-size:20px;width:100%;min-height:48px;border-radiu
 /* iOS 12: el flex no té gap; s'hi posa marge (la classe la posa index.html) */
 .sense-gap .marca>*,.sense-gap .calen>*,.sense-gap .flocs>*,.sense-gap .forat>*,.sense-gap .mostres>*,.sense-gap .mots>*,.sense-gap .nota>*,.sense-gap .adult .sons>*,.sense-gap .duet>*,.sense-gap .eines>*{margin:3px}
 .sense-gap .mapa header>*,.sense-gap .act>header>*,.sense-gap .ajuda>*,.sense-gap .adult>*,.sense-gap .dos>*,.sense-gap .clau>*,.sense-gap .tria>*,.sense-gap #full header>*,.sense-gap .peu>*{margin:6px}
+.sense-gap .llista-perfils>*,.sense-gap .camins>*,.sense-gap .escenari>*,.sense-gap .ruta>*,.sense-gap .parla>*,.sense-gap .model>*{margin:6px}
+.sense-gap .perfils>*,.sense-gap .baf>*,.sense-gap .perfil>*{margin:8px}
 .sense-gap .imatges>*{margin:10px}.sense-gap .boto>*+*{margin-left:10px}
 textarea{font:15px/1.4 ui-monospace,Menlo,monospace;width:100%;min-height:90px;border-radius:14px;border:3px solid #9cc9ce;padding:8px;-webkit-user-select:text;user-select:text}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

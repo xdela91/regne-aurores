@@ -5,7 +5,7 @@ globalThis.DIBUIXOS = (() => {
 
   const MARCA = { floc: '<path d="M112 112v32M98 120l28 16M126 120l-28 16" fill="none" stroke="#17414f" stroke-width="3.5"/>', brisa: '<path d="M92 122c12-12 20 8 32-2M92 138c12-12 20 8 32-2" fill="none"/>', perla: '<circle cx="104" cy="130" r="7"/><circle cx="124" cy="126" r="9"/>',
     trevol: '<circle cx="104" cy="126" r="8"/><circle cx="120" cy="126" r="8"/><circle cx="112" cy="114" r="8"/><path d="M112 130v16"/>', aurora: '<path d="M90 144c4-30 36-30 42 0zM100 144c3-16 20-16 24 0z"/>', cristall: '<path d="M112 106l14 14-14 28-14-28z"/><path d="M98 120h28"/>',
-    tresor: '<path d="M112 148c-24-16-16-34 0-24 16-10 24 8 0 24z"/>', grisa: '<path d="M94 142c-12-14 6-24 12-14 4-14 24-8 20 4 12 2 8 12 2 10z"/>' };
+    tresor: '<path d="M112 148c-24-16-16-34 0-24 16-10 24 8 0 24z"/>', lluna: '<path d="M118 108c-18 2-28 16-26 30s18 22 32 16c-14-2-22-12-20-26 1-10 6-16 14-20z"/>', grisa: '<path d="M94 142c-12-14 6-24 12-14 4-14 24-8 20 4 12 2 8 12 2 10z"/>' };
   function unicorn({ crin = '#2a9d9a', crin2 = '#ffcf4a', cos = '#fff6ea', linia, marca } = {}) {
     const c = x => linia ? '#fff' : x;
     return svg(240, 220, `
@@ -52,16 +52,80 @@ globalThis.DIBUIXOS = (() => {
     vestit: '<path d="M92 30l28 14 28-14 8 60H84z"/><path d="M84 90h72l44 124c-50 16-110 16-160 0z"/><path d="M84 90h72v14H84z"/><path d="M92 30c-30 4-42 24-40 44l34-4zM148 30c30 4 42 24 40 44l-34-4z"/><path d="M56 170q16 18 32 0 16 18 32 0 16 18 32 0 16 18 32 0" fill="none"/>',
     avet: '<path d="M108 186h24v34h-24z"/><path d="M120 110l74 78H46z"/><path d="M120 66l58 70H62z"/><path d="M120 22l42 62H78z"/><circle cx="104" cy="122" r="7"/><circle cx="136" cy="164" r="7"/><circle cx="92" cy="172" r="7"/>' + estel(120, 20, 15),
     corona: '<path d="M36 180L22 76l52 46 46-82 46 82 52-46-14 104z"/><path d="M34 180h172v26H34z"/><circle cx="22" cy="72" r="10"/><circle cx="120" cy="36" r="11"/><circle cx="218" cy="72" r="10"/><path d="M120 120l16 20-16 24-16-24z"/>',
+    ninot: '<circle cx="120" cy="168" r="50"/><circle cx="120" cy="96" r="36"/><path d="M92 66h56v-8H92z"/><path d="M100 58V22h40v36z"/><path d="M84 122c20 12 52 12 72 0l4 12c-4 4-8 6-12 6l6 26h-16l-6-24c-14 2-26 2-40-2z"/><circle cx="108" cy="90" r="4"/><circle cx="132" cy="90" r="4"/><path d="M120 98l24 6-24 6z"/><circle cx="120" cy="160" r="5"/><circle cx="120" cy="184" r="5"/><path d="M72 150l-40-30M168 150l40-30"/>',
+    patins: '<path d="M60 30h70l6 80c30 6 60 16 64 40v20H52z"/><path d="M60 30h70v20H60z"/><path d="M84 60l24 10M84 80l26 10M84 100l28 10"/><path d="M40 196h180c10 0 14-8 10-16"/><path d="M70 170v26M180 170v26"/>',
+    castell: '<path d="M30 110h40v110H30zM170 110h40v110h-40zM62 130h116v90H62z"/><path d="M92 60h56v80H92z"/><path d="M22 112l28-50 28 50zM162 112l28-50 28 50zM84 62l36-56 36 56z"/><path d="M104 220v-34c0-22 32-22 32 0v34z"/><path d="M110 100c0-14 20-14 20 0v14h-20zM40 140h20v20H40zM180 140h20v20h-20z"/>',
     pont: '<path d="M14 120h212v26H14z"/><path d="M14 146h212v60h-30c0-56-64-56-64 0h-24c0-56-64-56-64 0H14z"/><path d="M34 120V84h14v36zM84 120V84h14v36zM142 120V84h14v36zM192 120V84h14v36z"/><path d="M28 84h184v-10H28z"/>'
   };
-  const premi = id => id.startsWith('u-') ? unicorn({ linia: true, marca: id.slice(2) }) : svg(240, 230, `<g fill="#fff">${PECES[id] || PECES.torre}</g>`, true);
+  /* Personatges del Bosc de les fades. linia = versió per pintar. */
+  const fada = (v = '#e0569a', petita, linia) => { const c = x => linia ? '#fff' : x, cab = petita ? '#6b3f22' : '#f2b33d', pell = petita ? '#f6d3b3' : '#c98860';
+    return svg(200, 300, `
+    <g fill="${c('#bfe9f5')}" ${linia ? '' : 'opacity=".9"'}><path d="M92 150C40 92 2 118 18 160c10 26 50 22 74 2z"/><path d="M108 150c52-58 90-32 74 10-10 26-50 22-74 2z"/><path d="M92 166c-38 10-58 50-34 64 18 10 32-30 34-58z"/><path d="M108 166c38 10 58 50 34 64-18 10-32-30-34-58z"/></g>
+    <path fill="${c(cab)}" d="M100 42c-44 0-56 34-54 64 2 26-10 42-2 58 20 6 42-18 56-18s36 24 56 18c8-16-4-32-2-58 2-30-10-64-54-64z"/>
+    <path fill="${c(v)}" d="M80 140c-10 50-30 94-40 140 40 12 80 12 120 0-10-46-30-90-40-140z"/>${linia ? '' : '<path fill="#fff" opacity=".3" d="M56 248q44 16 88 0l6 22q-50 14-100 0z"/>'}
+    <path fill="none" stroke="${linia ? '#17414f' : pell}" stroke-width="${linia ? 3.5 : 12}" stroke-linecap="round" d="M78 158c-16 14-24 30-22 44M122 158c16 6 26 0 34-18"/>
+    <path fill="none" stroke="${linia ? '#17414f' : '#8a5a34'}" stroke-width="5" stroke-linecap="round" d="M156 140l14-42"/><g fill="${c('#ffcf4a')}">${estel(171, 90, 15)}</g>
+    <circle cx="100" cy="96" r="42" fill="${c(pell)}"/><path fill="${c(cab)}" d="M58 92c0-34 20-48 44-48 26 0 42 20 40 46-20-2-36-12-44-26-8 16-22 26-40 28z"/>${cara(104, linia ? '#fff' : '#e58b74')}
+    <g fill="${c('#ff9db0')}"><circle cx="70" cy="56" r="9"/><circle cx="88" cy="46" r="9"/><circle cx="112" cy="46" r="9"/><circle cx="130" cy="56" r="9"/></g><g fill="${c('#ffcf4a')}"><circle cx="70" cy="56" r="3.500"/><circle cx="88" cy="46" r="3.500"/><circle cx="112" cy="46" r="3.500"/><circle cx="130" cy="56" r="3.500"/></g>`, linia); };
+  const ulls = (x1, x2, y) => `<ellipse cx="${x1}" cy="${y}" rx="5" ry="7" fill="#17303a"/><ellipse cx="${x2}" cy="${y}" rx="5" ry="7" fill="#17303a"/><circle cx="${x1 + 2}" cy="${y - 3}" r="2" fill="#fff"/><circle cx="${x2 + 2}" cy="${y - 3}" r="2" fill="#fff"/>`;
+  const guineu = linia => { const c = x => linia ? '#fff' : x; return svg(240, 220, `
+    <path fill="${c('#e8772e')}" d="M72 156C30 168 6 136 20 100c10 30 42 32 58 30z"/><path fill="${c('#fff')}" d="M20 100c-8 14-6 28 2 36 8-10 8-24-2-36z"/>
+    <path fill="${c('#6b3a1f')}" d="M84 176h18v32H84zM124 176h18v32h-18z"/><ellipse cx="112" cy="150" rx="50" ry="40" fill="${c('#e8772e')}"/><ellipse cx="132" cy="160" rx="20" ry="26" fill="${c('#fff')}"/>
+    <path fill="${c('#e8772e')}" d="M128 58l2-44 30 30zM212 58l-2-44-30 30z"/><path fill="${c('#6b3a1f')}" d="M134 50l2-24 14 16zM206 50l-2-24-14 16z"/>
+    <path fill="${c('#e8772e')}" d="M120 98c0-36 22-56 50-56s50 20 50 56c-10 24-30 36-50 36s-40-12-50-36z"/><path fill="${c('#fff')}" d="M138 104c10 18 22 28 32 28s22-10 32-28c-10 6-20 8-32 8s-22-2-32-8z"/>
+    ${ulls(150, 188, 88)}<ellipse cx="170" cy="116" rx="7" ry="5" fill="#17303a"/>${linia ? '' : '<circle cx="142" cy="104" r="6" fill="#ff9db0" opacity=".7"/><circle cx="198" cy="104" r="6" fill="#ff9db0" opacity=".7"/>'}`, linia); };
+  const conill = linia => { const c = x => linia ? '#fff' : x; return svg(240, 220, `
+    <path fill="${c('#ece7f0')}" d="M140 72c-16-40-12-66 4-68 14 0 16 30 10 68zM178 72c4-42 20-64 32-58 12 6 0 36-18 64z"/><path fill="${c('#ffc2cf')}" d="M144 62c-8-26-6-44 1-46 6 0 8 22 5 46zM184 62c4-28 14-42 20-38 6 4-2 22-14 40z"/>
+    <circle cx="54" cy="150" r="16" fill="${c('#fff')}"/><ellipse cx="110" cy="160" rx="58" ry="44" fill="${c('#ece7f0')}"/><ellipse cx="86" cy="200" rx="24" ry="10" fill="${c('#ddd5e3')}"/><ellipse cx="146" cy="200" rx="20" ry="10" fill="${c('#ddd5e3')}"/>
+    <circle cx="164" cy="108" r="42" fill="${c('#ece7f0')}"/>${ulls(148, 180, 100)}<path fill="${c('#ff8fa8')}" d="M158 116h12l-6 7z"/><path fill="none" stroke="#17303a" stroke-width="2.500" stroke-linecap="round" d="M164 123q-6 7-12 2M164 123q6 7 12 2M132 116l-22-4M134 124l-22 4M196 116l22-4M194 124l22 4"/>
+    ${linia ? '' : '<circle cx="138" cy="118" r="6" fill="#ff9db0" opacity=".6"/><circle cx="190" cy="118" r="6" fill="#ff9db0" opacity=".6"/>'}`, linia); };
+  const papallona = linia => { const c = x => linia ? '#fff' : x; return svg(240, 220, `
+    <path fill="${c('#7d4fb3')}" d="M116 100C80 30 10 30 20 84c6 30 50 36 96 26z"/><path fill="${c('#ef7fa9')}" d="M124 100c36-70 106-70 96-16-6 30-50 36-96 26z"/>
+    <path fill="${c('#2b7fd0')}" d="M116 114c-40 0-74 30-56 60 14 22 44 4 56-50z"/><path fill="${c('#ffcf4a')}" d="M124 114c40 0 74 30 56 60-14 22-44 4-56-50z"/>
+    <g fill="${c('#fff')}" ${linia ? '' : 'opacity=".8"'}><circle cx="58" cy="70" r="10"/><circle cx="182" cy="70" r="10"/><circle cx="78" cy="150" r="8"/><circle cx="162" cy="150" r="8"/></g>
+    <ellipse cx="120" cy="124" rx="10" ry="44" fill="${c('#4a3366')}"/><circle cx="120" cy="74" r="20" fill="${c('#4a3366')}"/><path fill="none" stroke="${linia ? '#17414f' : '#4a3366'}" stroke-width="4" stroke-linecap="round" d="M112 58c-6-20-16-30-26-32M128 58c6-20 16-30 26-32"/>
+    <circle cx="86" cy="26" r="5" fill="${c('#4a3366')}"/><circle cx="154" cy="26" r="5" fill="${c('#4a3366')}"/><circle cx="113" cy="72" r="4" fill="#fff"/><circle cx="127" cy="72" r="4" fill="#fff"/><circle cx="114" cy="73" r="2" fill="#17303a"/><circle cx="128" cy="73" r="2" fill="#17303a"/><path fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" d="M114 82q6 5 12 0"/>`, linia); };
+  const cuca = linia => { const c = x => linia ? '#fff' : x; return svg(240, 220, `
+    ${linia ? '' : '<circle cx="70" cy="150" r="58" fill="#fff6a8" opacity=".55"/>'}<ellipse cx="74" cy="148" rx="40" ry="32" fill="${c('#ffe14a')}"/>
+    <g fill="${c('#d6eef7')}" ${linia ? '' : 'opacity=".85"'}><ellipse cx="104" cy="88" rx="22" ry="46" transform="rotate(-30 104 88)"/><ellipse cx="140" cy="86" rx="20" ry="42" transform="rotate(24 140 86)"/></g>
+    <ellipse cx="120" cy="134" rx="42" ry="34" fill="${c('#6b4a2b')}"/><path fill="none" stroke="${linia ? '#17414f' : '#4a3018'}" stroke-width="4" stroke-linecap="round" d="M100 164l-10 22M124 168v24M146 162l12 20"/>
+    <circle cx="170" cy="110" r="34" fill="${c('#6b4a2b')}"/><path fill="none" stroke="${linia ? '#17414f' : '#4a3018'}" stroke-width="4" stroke-linecap="round" d="M160 80c-6-24-2-40 8-46M184 82c10-22 20-32 30-32"/><circle cx="168" cy="32" r="6" fill="${c('#ffe14a')}"/><circle cx="216" cy="50" r="6" fill="${c('#ffe14a')}"/>
+    <circle cx="158" cy="106" r="10" fill="#fff"/><circle cx="184" cy="106" r="10" fill="#fff"/><circle cx="160" cy="108" r="5" fill="#17303a"/><circle cx="186" cy="108" r="5" fill="#17303a"/><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M162 126q10 8 20 0"/>`, linia); };
+
+  const PECES_BOSC = {
+    bolet: '<path d="M24 124c0-64 52-100 96-100s96 36 96 100z"/><path d="M84 124h72l12 90H72z"/><circle cx="76" cy="80" r="14"/><circle cx="130" cy="58" r="12"/><circle cx="170" cy="94" r="14"/><circle cx="116" cy="104" r="9"/><path d="M40 214h160"/>',
+    flor: '<path d="M120 120v100"/><path d="M120 190c-30-30-60-20-64 0 20 10 44 14 64 0zM120 176c26-26 56-20 60 0-20 10-40 12-60 0z"/><g>' + [0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="120" cy="64" rx="22" ry="34" transform="rotate(${a} 120 100)"/>`).join('') + '</g><circle cx="120" cy="100" r="24"/>',
+    cargol: '<path d="M20 196c20-20 40-24 70-24h110c16 0 20 24 0 24z"/><path d="M180 172c8-20 10-40 4-56M196 172c10-24 18-40 22-60"/><circle cx="184" cy="112" r="7"/><circle cx="218" cy="108" r="7"/><circle cx="110" cy="120" r="62"/><path d="M110 120c0-12 18-12 18 2 0 20-34 22-36-2-2-32 46-36 52 0 6 40-60 46-66 2"/>',
+    erico: '<path d="M30 180c0-70 50-110 110-110 50 0 80 40 80 80l-4 30z"/><path d="M40 150l-20-20 30 4-10-30 30 16 0-34 26 26 10-34 18 30 18-30 6 34 26-22-4 34 30-12-14 30"/><path d="M180 150c10-10 30-10 40 4-10 14-30 14-40 4z"/><circle cx="222" cy="154" r="6"/><circle cx="186" cy="136" r="5"/><path d="M60 180v24M120 180v24M170 180v24"/>',
+    mussol: '<path d="M20 214h200"/><path d="M60 200c-10-60-10-120 20-150l-6-30 28 22c12-4 24-4 36 0l28-22-6 30c30 30 30 90 20 150z"/><circle cx="96" cy="86" r="22"/><circle cx="144" cy="86" r="22"/><circle cx="96" cy="86" r="8"/><circle cx="144" cy="86" r="8"/><path d="M112 104l8 14 8-14z"/><path d="M74 140c10 30 30 50 46 56M166 140c-10 30-30 50-46 56"/><path d="M90 150q10 8 20 0M120 166q10 8 20 0M100 180q10 8 20 0"/>',
+    casa: '<path d="M14 110c0-60 50-94 106-94s106 34 106 94z"/><circle cx="62" cy="70" r="12"/><circle cx="120" cy="44" r="10"/><circle cx="176" cy="74" r="12"/><path d="M50 110h140v104H50z"/><path d="M98 214v-50c0-26 44-26 44 0v50z"/><circle cx="132" cy="190" r="4"/><path d="M62 130h28v28H62zM150 130h28v28h-28zM76 130v28M62 144h28M164 130v28M150 144h28"/><path d="M30 214h180"/>',
+    arbre: '<path d="M100 214l6-80h28l6 80z"/><path d="M106 160l-26-20M134 150l24-18"/><path d="M120 20c-30 0-48 22-46 40-30 4-46 30-36 54 8 22 34 30 54 24 10 14 46 14 56 0 20 6 46-2 54-24 10-24-6-50-36-54 2-18-16-40-46-40z"/><path d="M104 196c-10 0-14 18 0 18zM80 214h80"/>',
+    tassa: '<path d="M30 200c40 20 140 20 180 0l-10 16c-40 12-120 12-160 0z"/><path d="M50 110h130c0 50-20 84-65 84S50 160 50 110z"/><path d="M180 124c30-4 34 40 0 44"/><path d="M90 90c-10-14 10-24 0-40M120 90c-10-14 10-24 0-40M150 90c-10-14 10-24 0-40"/><path d="M80 140c10 10 20 10 30 0 10 10 20 10 30 0"/>',
+    corona: '<ellipse cx="120" cy="130" rx="100" ry="40"/><ellipse cx="120" cy="130" rx="76" ry="24"/>' + [[30, 124], [62, 100], [100, 92], [140, 92], [178, 100], [210, 124], [176, 160], [120, 170], [64, 160]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="16"/><circle cx="${x}" cy="${y}" r="6"/>`).join(''),
+  };
+  const premi = id => {
+    if (id.indexOf('u-') === 0) return unicorn({ linia: true, marca: id.slice(2) });
+    if (id.indexOf('f-') === 0) { const k = id.slice(2);
+      if (k === 'fada') return fada('', false, true); if (k === 'guineu') return guineu(true); if (k === 'conill') return conill(true); if (k === 'papallona') return papallona(true); if (k === 'cuca') return cuca(true);
+      return svg(240, 230, `<g fill="#fff">${PECES_BOSC[k] || PECES[k] || PECES.fanal}</g>`, true); }
+    return svg(240, 230, `<g fill="#fff">${PECES[id] || PECES.torre}</g>`, true);
+  };
+  const fonsBosc = () => `<svg class="fons" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs><linearGradient id="celb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c5d4a"/><stop offset=".5" stop-color="#7cbf8e"/><stop offset=".85" stop-color="#f6e3b4"/></linearGradient></defs>
+    <path fill="url(#celb)" d="M0 0h1200v800H0z"/><g fill="#fff6a8">${[[120, 120, 4], [260, 220, 3], [420, 90, 3], [600, 170, 4], [780, 80, 3], [930, 200, 4], [1080, 110, 3], [340, 300, 3], [860, 320, 3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x}" cy="${y}" r="${r * 3}" opacity=".25"/>`).join('')}</g>
+    <path fill="#4e9a6b" d="M0 470c120-80 240-60 360-20s260-90 420-60 260 70 420 0v410H0z"/>
+    <g>${[[80, 430, 1.2], [230, 470, .9], [980, 440, 1.1], [1130, 470, .9], [620, 450, .8], [420, 480, .7]].map(([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path fill="#6b4a2b" d="M-10 0h20v90h-20z"/><circle cy="-30" r="70" fill="#2f7a4f"/><circle cx="-40" cy="0" r="46" fill="#38895a"/><circle cx="44" cy="-4" r="50" fill="#38895a"/></g>`).join('')}</g>
+    <path fill="#8ccf7e" d="M0 640c180-60 320-20 520-20s380-60 680 0v180H0z"/>
+    <g>${[[160, 660], [520, 650], [900, 670], [1060, 640]].map(([x, y]) => `<g transform="translate(${x} ${y})"><path fill="#fff4e0" d="M-6 0h12v22h-12z"/><path fill="#d7263d" d="M-24 2c0-20 12-28 24-28s24 8 24 28z"/><circle cx="-8" cy="-12" r="4" fill="#fff"/><circle cx="8" cy="-6" r="3" fill="#fff"/></g>`).join('')}</g>
+    <g>${[[300, 700, '#ef7fa9'], [700, 710, '#ffcf4a'], [820, 690, '#7d4fb3'], [420, 720, '#fff']].map(([x, y, f]) => `<g transform="translate(${x} ${y})" fill="${f}"><circle cx="-7" r="6"/><circle cx="7" r="6"/><circle cy="-7" r="6"/><circle cy="7" r="6"/><circle r="4" fill="#e8a317"/></g>`).join('')}</g></svg>`;
+
 
   const castell = () => svg(160, 150, `<g fill="#f4fbfb"><path d="M20 70h30v76H20zM110 70h30v76h-30zM44 84h72v62H44z"/><path d="M62 40h36v60H62z"/></g><g fill="#b7dfe2"><path d="M40 70h10v76H40zM130 70h10v76h-10zM88 40h10v44H88z"/></g><g fill="#c2255c"><path d="M14 72l21-36 21 36zM104 72l21-36 21 36zM55 42l25-38 25 38z"/></g><path fill="#24616f" d="M68 146v-22c0-18 24-18 24 0v22zM74 64c0-10 12-10 12 0v10H74zM30 94h9v14h-9zM121 94h9v14h-9z"/>`);
   const cofre = obert => svg(240, 200, `${obert ? '<path fill="#ffe9a8" opacity=".8" d="M60 90L20 4h200l-40 86z"/>' : ''}<path fill="#a8442f" d="M36 96h168v84a10 10 0 01-10 10H46a10 10 0 01-10-10z"/><path fill="#7d2d20" d="M36 150h168v30a10 10 0 01-10 10H46a10 10 0 01-10-10z"/>
     <path fill="${obert ? '#7d2d20' : '#c65a3f'}" d="${obert ? 'M36 96l-10-40c40-22 148-22 188 0l-10 40z' : 'M36 100V76c0-56 168-56 168 0v24z'}"/><path fill="#ffcf4a" d="M56 ${obert ? 96 : 46}h16v144H56zM168 ${obert ? 96 : 46}h16v144h-16zM36 94h168v12H36z"/><path fill="#ffcf4a" d="M104 88h32v36h-32z"/><circle cx="120" cy="104" r="6" fill="#7d2d20"/>`);
   const nuvol = '<svg viewBox="0 0 160 90" aria-hidden="true"><path fill="#eef7f8" d="M36 80C4 80 4 44 34 46 36 14 80 8 90 34c22-16 48 2 42 22 26 2 22 24 2 24z"/><path fill="#cfe6ea" d="M36 80c-16 0-24-9-24-18 20 12 100 14 136 4-2 8-8 14-16 14z"/></svg>';
 
-  const fons = () => `<svg class="fons" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  const fons = mon => mon === 'bosc' ? fonsBosc() : `<svg class="fons" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="cel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d4a5e"/><stop offset=".45" stop-color="#3fa5ad"/><stop offset=".75" stop-color="#ffd9b8"/></linearGradient>
     <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b6f5c9" stop-opacity="0"/><stop offset="1" stop-color="#b6f5c9" stop-opacity=".75"/></linearGradient>
     <linearGradient id="neu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe9ec"/></linearGradient></defs>
@@ -85,5 +149,5 @@ globalThis.DIBUIXOS = (() => {
     gel: '<path fill="#bfe6f0" d="M20 34l30-14 32 12v36L50 84 20 70z"/><path fill="#e6f7fb" d="M20 34l30-14 32 12-32 14z"/><path fill="#9fd3e3" d="M50 46l32-14v36L50 84z"/><path fill="#fff" d="M28 40l6 3v14l-6-3zM58 54l6-3v10l-6 3z"/>'
   };
   const imatge = x => x.indexOf('svg:') === 0 ? `<svg viewBox="0 0 100 100" class="dib" aria-hidden="true">${IMATGES[x.slice(4)] || ''}</svg>` : x.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-  return { IMATGES, imatge, unicorn, gel, aventurera, premi, castell, cofre, nuvol, fons };
+  return { IMATGES, imatge, unicorn, gel, aventurera, fada, guineu, conill, papallona, cuca, premi, castell, cofre, nuvol, fons };
 })();
