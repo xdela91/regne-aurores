@@ -1,5 +1,6 @@
 /* MOTOR: perfils, mapa de capítols, activitats, dibuix, premis, desat i mode per a la persona adulta. El contingut és a contingut.js. */
-{
+// Dins d'una funció i no d'un bloc { }: el Safari de iOS 12 no deixa que les funcions d'un bloc vegin les variables del mateix bloc
+(function () {
 const C = CONTINGUT, P = PROGRES, D = DIBUIXOS;
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const joc = $('#joc'), full = $('#full');
@@ -482,4 +483,4 @@ function adult() {
   perfils();
   window.MOTOR = 'fet';
 }
-}
+})();
