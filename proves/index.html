@@ -23,7 +23,10 @@ window.pas=async(be=1)=>{
 window.juga=async(n,be,para)=>{const r=[];for(let i=0;i<n;i++){const x=await pas(be);r.push(x);await W(260);if(para&&para())break;if(x==='premi')break}return r.join(',')};
 
 const LS=()=>f.contentWindow.localStorage;
-window.obre=async(canvis,v=1)=>{const e={...JSON.parse(LS().getItem('aurores-estat')),sessio:null,cofre:'',...canvis};f.contentWindow.location.replace('about:blank');await W0(60);localStorage.setItem('aurores-estat',JSON.stringify(e));carrega();await new Promise(r=>f.onload=r);const w=f.contentWindow;w.addEventListener('error',e=>errors.push(e.message));w.addEventListener('unhandledrejection',e=>errors.push('rej '+(e.reason?.stack||e.reason)));V=v;if(v>1){const o=w.setTimeout.bind(w);w.setTimeout=(g,ms,...a)=>o(g,(ms||0)/v,...a)}await W0(150)};
+window.obre=async(canvis,v=1)=>{const b=f.contentWindow.PROGRES.nou();b.era=1;const cur=JSON.parse(localStorage.getItem('aurores-estat')||'null');const e={...b,...(cur&&cur.v===1?cur:{}),sessio:null,cofre:'',...canvis};f.srcdoc='<p>';await W0(150);
+ // L'estat es posa dins la mateixa pàgina, abans del joc: així el joc que es tanca no el pot trepitjar
+ const ini=(VELL?'window.PointerEvent=undefined;window.ResizeObserver=undefined;':'')+'localStorage.setItem("aurores-estat",'+JSON.stringify(JSON.stringify(e)).replace(/</g,'\\u003c')+');';
+ f.srcdoc=(await HTML).replace('<head>','<head><base href="'+new URL('../',location)+'"><script>'+ini+'<\/script>');await new Promise(r=>f.onload=r);const w=f.contentWindow;w.addEventListener('error',x=>errors.push(x.message));w.addEventListener('unhandledrejection',x=>errors.push('rej '+(x.reason&&x.reason.stack||x.reason)));V=v;if(v>1){const o=w.setTimeout.bind(w);w.setTimeout=(g,ms,...a)=>o(g,(ms||0)/v,...a)}await W0(150)};
 window.estat=()=>JSON.parse(LS().getItem('aurores-estat'));
 window.totes=async(w,h)=>{f.width=w;f.height=h;const out=[];for(let z=0;z<7;z++){await obre({zona:z,oberta:z,nivell:true,activitats:5,fetes:z,premis:[],zones:{},noms:{a:'Nívia',b:'Gebra',u:'Espurna'}},12);let o=surt();if(o.length)log.push('MAPA '+z+' '+o);q('#juga').click();await W0(40);let r=[],n=0;while(n++<90){const x=await pas(.8);r.push(x);await W0(45);if(x==='premi')break}out.push(z+':'+r.length+(r.at(-1)==='premi'?' ok':' NO ACABA '+r.slice(-3)))}V=1;return JSON.stringify({w,out,errors,log})};
 </script>
