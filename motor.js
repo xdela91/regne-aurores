@@ -478,6 +478,8 @@ function adult() {
       }
     }
   }
+  window.MOTOR = 'arrencant';
   perfils();
+  window.MOTOR = 'fet';
 }
 }
